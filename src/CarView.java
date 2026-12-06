@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
@@ -10,7 +11,8 @@ import java.util.ArrayList;
  * TODO: Write more actionListeners and wire the rest of the buttons
  **/
 
-public class CarView extends JFrame {
+public class CarView extends JFrame
+{
     public static final int X = 800;
     public static final int Y = 800;
 
@@ -37,15 +39,11 @@ public class CarView extends JFrame {
     JButton stopButton = new JButton("Stop all cars");
 
     // Constructor
-    public CarView(String framename, CarController cc)
+    public CarView(String framename, int width, int height, CarController cc, ReadableCarModel readableCarModel)
     {
         this.carController = cc;
-        ArrayList<CarViewInfo> carViewInfoArrayList = new ArrayList<>();
-        for (Car car : this.carController.cars)
-        {
-            carViewInfoArrayList.add(new CarViewInfo(car.getUniqID(), new Point((int) car.getX(), (int)car.getY()), car.getImagePath()));
-        }
-        drawPanel = new DrawPanel(X, Y-240, carViewInfoArrayList);
+        drawPanel = new DrawPanel(width, height, readableCarModel);
+
         initComponents(framename);
     }
 

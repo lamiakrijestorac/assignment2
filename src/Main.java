@@ -2,9 +2,9 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Volvo240 volvo = new Volvo240(0,0, 0, "");
+        Volvo240 volvo = new Volvo240(0,0, 0, 0,"");
 
-        Saab95 saab = new Saab95(0,0, 1, "");
+        Saab95 saab = new Saab95(0,0, 0, 0,"");
 
         // engine start
         volvo.startEngine();
