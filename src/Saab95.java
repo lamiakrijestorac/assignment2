@@ -5,10 +5,10 @@ public class Saab95 extends Car {
         private static final double TURBO_FACTOR = 1.3;
         private boolean turboOn;
 
-        public Saab95(int startPositionX, int startPositionY, int uniqID, String imagePath)
+        public Saab95(int startPositionX, int startPositionY, int width, int height, String imagePath)
         {
             super(2, 100,
-                    Color.RED, "Saab95", startPositionX, startPositionY, uniqID, imagePath);
+                    Color.RED, "Saab95", startPositionX, startPositionY, width, height, imagePath);
             turboOn = false;
         }
 

@@ -1,17 +1,18 @@
 import java.awt.Color;
 
-public abstract class Car implements Movable {
+public abstract class Car implements Movable, ReadableCar {
 
     private int nrDoors; // nmbr of car doors
     private double enginePower; // car engine power
     private double currentSpeed; // car current speed
     private Color color; // car color
     private String modelName; // car model
-    private int uniqID;
     private String imagePath;
+    private int width;
+    private int height;
 
     public Car(int nrDoors, double enginePower,
-               Color color, String modelName, int startPositionX, int startPositionY, int uniqID, String imagePath)
+               Color color, String modelName, int startPositionX, int startPositionY, int width, int height, String imagePath)
     {
         this.nrDoors = nrDoors;
         this.enginePower = enginePower;
@@ -19,23 +20,26 @@ public abstract class Car implements Movable {
         this.modelName = modelName;
         this.x = startPositionX;
         this.y = startPositionY;
-        this.uniqID = uniqID;
+        this.width = width;
+        this.height = height;
         this.imagePath = imagePath;
 
         stopEngine();
     }
 
     //Getters
-
+    public int getWidth()
+    {
+        return width;
+    }
+    public int getHeight()
+    {
+        return height;
+    }
 
     public String getImagePath()
     {
         return imagePath;
-    }
-
-    public int getUniqID()
-    {
-        return uniqID;
     }
 
     public int getNrDoors() {
@@ -162,12 +166,10 @@ public abstract class Car implements Movable {
     }
 
     //Getters
-    public double getX() {
-        return x;
-    }
+    public int getX(){ return (int) Math.round(x); }
 
-    public double getY() {
-        return y;
+    public int getY() {
+         return (int) Math.round(y);
     }
 
     }

@@ -7,8 +7,8 @@ public class CarTest {
      *  gains more speed than one without.
      */
     private static void testTurbo() {
-        Saab95 slowSaab = new Saab95(0,0, 0, "");
-        Saab95 fastSaab = new Saab95(0,0, 1, "");
+        Saab95 slowSaab = new Saab95(0,0, 0, 0,"");
+        Saab95 fastSaab = new Saab95(0,0, 0, 0, "");
 
         fastSaab.setTurboOn();
         slowSaab.setTurboOff();
@@ -24,8 +24,8 @@ public class CarTest {
     }
 
     private static void testTurboOffNormalizesSpeed() {
-        Saab95 saab = new Saab95(0, 0, 0, "");
-        Volvo240 volvo = new Volvo240(0, 0, 1, "");
+        Saab95 saab = new Saab95(0, 0, 0, 0,"");
+        Volvo240 volvo = new Volvo240(0, 0, 0, 0,"");
         saab.startEngine();
         volvo.startEngine();
 
@@ -54,7 +54,7 @@ public class CarTest {
     }
 
     private static void testVolvoSpeed() {
-        Volvo240 volvo = new Volvo240(0,0, 0, "");
+        Volvo240 volvo = new Volvo240(0,0, 0, 0,"");
 
         volvo.startEngine();
         volvo.gas(1);
@@ -70,8 +70,8 @@ public class CarTest {
     }
 
     private static void testBrakes() {
-        Volvo240 volvo1 = new Volvo240(0,0, 0, "");
-        Volvo240 volvoBrake = new Volvo240(0,0, 1, "");
+        Volvo240 volvo1 = new Volvo240(0,0, 0, 0,"");
+        Volvo240 volvoBrake = new Volvo240(0,0, 1, 0,"");
 
         volvo1.startEngine();
         volvo1.gas(1);
@@ -93,7 +93,7 @@ public class CarTest {
     }
 
     private static void testMove() {
-        Volvo240 volvo = new Volvo240(0,0, 0, "");
+        Volvo240 volvo = new Volvo240(0,0, 0, 0,"");
 
         volvo.startEngine();
         volvo.turnRight(); //East

@@ -7,50 +7,19 @@ import javax.swing.*;
 
 // This panel represents the animated part of the view with the car images.
 
-public class DrawPanel extends JPanel
+public class DrawPanel extends JPanel implements ModelObserver
 {
-    ArrayList<CarViewInfo> carViewInfoArrayList;
+    private ReadableCarModel readableCarModel;
 
-    // TODO: Make this general for all cars
-    void moveit(int x, int y, int uniqID)
-    {
-        for (CarViewInfo carViewInfo :  this.carViewInfoArrayList)
-        {
-            if (carViewInfo.uniqID == uniqID)
-            {
-                carViewInfo.position.x = x;
-                carViewInfo.position.y = y;
-            }
-        }
-    }
-
-    public Dimension getDimension(int uniqID)
-    {
-        for (CarViewInfo carViewInfo :  this.carViewInfoArrayList)
-        {
-            if (carViewInfo.uniqID == uniqID)
-            {
-                try
-                {
-                    BufferedImage image = ImageIO.read(DrawPanel.class.getResourceAsStream(carViewInfo.imagePath));
-                    return new Dimension(image.getWidth(), image.getHeight());
-                }
-                catch (IOException ex)
-                {
-                    ex.printStackTrace();
-                }
-            }
-        }
-        return new Dimension(0, 0);
-    }
 
     // Initializes the panel and reads the images
-    public DrawPanel(int x, int y, ArrayList<CarViewInfo> carViewInfoArrayList)
+    public DrawPanel(int x, int y, ReadableCarModel readableCarModel)
     {
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
         this.setBackground(Color.green);
-        this.carViewInfoArrayList = carViewInfoArrayList;
+        this.readableCarModel = readableCarModel;
+        this.readableCarModel.addObserver(this);
     }
 
     // This method is called each time the panel updates/refreshes/repaints itself
@@ -60,17 +29,23 @@ public class DrawPanel extends JPanel
     {
         super.paintComponent(g);
 
-        for (CarViewInfo carViewInfo :  this.carViewInfoArrayList)
+        for (ReadableCar readableCar :  this.readableCarModel.getCars())
         {
             try
             {
-                BufferedImage image = ImageIO.read(DrawPanel.class.getResourceAsStream(carViewInfo.imagePath));
-                g.drawImage(image, carViewInfo.position.x, carViewInfo.position.y, null);
+                BufferedImage image = ImageIO.read(DrawPanel.class.getResourceAsStream(readableCar.getImagePath()));
+                g.drawImage(image, readableCar.getX(), readableCar.getY(), null);
             }
             catch (IOException ex)
             {
                 ex.printStackTrace();
             }
         }
+    }
+
+    @Override
+    public void modelUpdated()
+    {
+    repaint();
     }
 }

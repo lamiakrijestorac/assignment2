@@ -18,9 +18,12 @@ public class CarController
     private Timer timer = new Timer(delay, new TimerListener());
 
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-    // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
+    private CarModel carModel;
+
+    public CarController(CarModel carModel)
+    {
+        this.carModel = carModel;
+    }
 
     public void startTimer()
     {
@@ -35,98 +38,52 @@ public class CarController
         this.timer.stop();
     }
 
+    public void addCar(Car car)
+    {
+        this.carModel.addCar(car);
+    }
 
     /* Each step, the TimerListener moves all cars in the list and tells the
      * view to update its images. TODO Change this method to your needs.
      */
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            for (Car car : cars)
-            {
-                if (car.getY() < 0 ||
-                        car.getX() < 0 ||
-                        car.getY() + frame.drawPanel.getDimension(car.getUniqID()).height > frame.drawPanel.getHeight() ||
-                        car.getX() + frame.drawPanel.getDimension(car.getUniqID()).width > frame.drawPanel.getWidth())
-                {
-                    car.turnRight();
-                    car.turnRight();
-                    car.move();
-                    int x = (int) Math.round(car.getX());
-                    int y = (int) Math.round(car.getY());
-                    frame.drawPanel.moveit(x, y, car.getUniqID());
-
-                    // repaint() calls the paintComponent method of the panel
-                    frame.drawPanel.revalidate();
-                    frame.drawPanel.repaint();
-                }
-                else
-                {
-                    car.move();
-                    int x = (int) Math.round(car.getX());
-                    int y = (int) Math.round(car.getY());
-                    frame.drawPanel.moveit(x, y, car.getUniqID());
-
-                    // repaint() calls the paintComponent method of the panel
-                    frame.drawPanel.revalidate();
-                    frame.drawPanel.repaint();
-                }
-            }
-        }
+    private class TimerListener implements ActionListener
+    {
+        public void actionPerformed(ActionEvent e)
+        {
+            carModel.moveAll();
+    }
     }
 
-    void gas(int amount)
+
+    public void gas(int amount)
     {
         double gas = ((double) amount) / 100;
-        for (Car car : cars)
-        {
-            car.gas(gas);
-        }
+        carModel.gasAll(gas);
     }
 
-    void brake(double amount)
+    public void brake(int amount)
     {
         double brake = ((double) amount) / 100;
-        for (Car car : cars)
-        {
-            car.brake(brake);
-        }
+        carModel.brakeAll(brake);
     }
 
-    void turnRight()
+    public void turnRight()
     {
-        for (Car car : cars)
-        {
-            car.turnRight();
-        }
+       carModel.turnAllRight();
     }
 
-    void turnLeft()
+    public void turnLeft()
     {
-        for (Car car : cars)
-        {
-            car.turnLeft();
-        }
+        carModel.turnAllLeft();
     }
 
-    void setTurboOn()
+    public void setTurboOn()
     {
-        for (Car car : cars)
-        {
-          if (car instanceof Saab95 saab95)
-          {
-              saab95.setTurboOn();
-          }
-        }
+        carModel.turboAll(true);
     }
 
-    void setTurboOff()
+    public void setTurboOff()
     {
-        for (Car car : cars)
-        {
-            if (car instanceof Saab95 saab95)
-            {
-                saab95.setTurboOff();
-            }
-        }
+        carModel.turboAll(false);
     }
 }
