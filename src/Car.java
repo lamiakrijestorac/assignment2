@@ -130,7 +130,7 @@ public abstract class Car implements Movable, ReadableCar {
     //Movable
     private double x;
     private double y;
-    private int direction;
+    private int direction = 1;
 
     //@Override
     public void turnRight()
@@ -151,17 +151,13 @@ public abstract class Car implements Movable, ReadableCar {
     {
         if (direction == 0)
         {
-            y += getCurrentSpeed(); // same as y = y + getCurrentSpeed()
-            //North
+            y -= getCurrentSpeed(); // North = up on screen (y decreases)
         } else if (direction == 1) {
-            x += getCurrentSpeed();
-            //East
+            x += getCurrentSpeed(); // East = right
         } else if (direction == 2) {
-            y -= getCurrentSpeed(); // same as y = y - getCurrentSpeed()
-            //South
+            y += getCurrentSpeed(); // South = down on screen (y increases)
         } else if (direction == 3) {
-            x -= getCurrentSpeed();
-            //West
+            x -= getCurrentSpeed(); // West = left
         }
     }
 
