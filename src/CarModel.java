@@ -33,23 +33,28 @@ public class CarModel implements ReadableCarModel
 
     public void moveAll()
     {
-        for (Car car  : cars)
+        for (Car car : cars)
         {
-            if (car.getY() < 0 ||
-                    car.getX() < 0 ||
-                    car.getY() + car.getHeight() > height ||
-                    car.getX() + car.getWidth()  > width)
+            car.move();
+            if (isOutside(car))
             {
+                car.stopEngine();
                 car.turnRight();
-                car.turnRight();
-                car.move();
-            }
-            else
-            {
-                car.move();
+                car.turnRight();   // 180 degrees
+                double x = Math.max(0, Math.min(car.getX(), width - car.getWidth()));
+                double y = Math.max(0, Math.min(car.getY(), height - car.getHeight()));
+                car.setPosition(x, y);
+                car.startEngine();
             }
         }
         notifyObservers();
+    }
+
+    private boolean isOutside(Car car)
+    {
+        return car.getX() < 0 || car.getY() < 0
+                || car.getX() + car.getWidth() > width
+                || car.getY() + car.getHeight() > height;
     }
 
     public void gasAll(double amount)
