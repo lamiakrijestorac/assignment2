@@ -1,3 +1,3 @@
-# DIT044 Assignment 3\
+# DIT044 Assignment 3
 
 Se Canvas for instructions
